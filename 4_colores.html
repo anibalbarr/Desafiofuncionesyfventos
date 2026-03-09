@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafiofuncionesyfventos</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            gap: 10px;
+        }
+        #key {
+            border: 2px solid black;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="div-azul" style="width: 200px; height: 200px; background-color: blue;"></div>
+        <div id="div-rojo" style="width: 200px; height: 200px; background-color: red;"></div>
+        <div id="div-verde" style="width: 200px; height: 200px; background-color: green;"></div>
+        <div id="div-amarillo" style="width: 200px; height: 200px; background-color: yellow;"></div>
+    </div>
+
+    <hr>
+
+    <h3>Presiona A, S o D para cambiar el color. Presiona Q, W o E para crear nuevos cuadros.</h3>
+    <div id="key" style="width: 200px; height: 200px; background-color: white;"></div>
+
+    <script>
+
+        const cambiarANegro = (event) => {
+            event.target.style.backgroundColor = 'black';
+        };
+
+        document.getElementById('div-azul').addEventListener('click', cambiarANegro);
+        document.getElementById('div-rojo').addEventListener('click', cambiarANegro);
+        document.getElementById('div-verde').addEventListener('click', cambiarANegro);
+        document.getElementById('div-amarillo').addEventListener('click', cambiarANegro);
+
+
+
+        let colorGlobal = ""; 
+
+        document.addEventListener('keydown', function (event) {
+            const keyDiv = document.getElementById('key');
+            
+    
+            if (event.key.toLowerCase() === 'a') {
+                colorGlobal = 'pink';
+                keyDiv.style.backgroundColor = colorGlobal;
+            } else if (event.key.toLowerCase() === 's') {
+                colorGlobal = 'orange';
+                keyDiv.style.backgroundColor = colorGlobal;
+            } else if (event.key.toLowerCase() === 'd') {
+                colorGlobal = 'skyblue';
+                keyDiv.style.backgroundColor = colorGlobal;
+            }
+            
+   
+            if (['q', 'w', 'e'].includes(event.key.toLowerCase())) {
+                crearNuevoDiv(event.key.toLowerCase());
+            }
+        });
+
+        function crearNuevoDiv(tecla) {
+            const nuevo = document.createElement('div');
+            nuevo.style.width = '200px';
+            nuevo.style.height = '200px';
+            nuevo.style.marginTop = '10px';
+            
+            if (tecla === 'q') nuevo.style.backgroundColor = 'purple';
+            if (tecla === 'w') nuevo.style.backgroundColor = 'gray';
+            if (tecla === 'e') nuevo.style.backgroundColor = 'brown';
+            
+            document.body.appendChild(nuevo);
+        }
+    </script>
+</body>
+</html>
